@@ -10,10 +10,13 @@ TOKEN_FILE = 'token.json'
 
 def get_calendar_service():
     creds = None
+    print("Using existing token:", os.path.exists(TOKEN_FILE))
 
+    # Load token if it exists
     if os.path.exists(TOKEN_FILE):
         creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
 
+    # If no valid token, login once
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
@@ -24,8 +27,8 @@ def get_calendar_service():
             )
             creds = flow.run_local_server(port=0)
 
+        # Save token for future runs
         with open(TOKEN_FILE, 'w') as token:
             token.write(creds.to_json())
 
-    service = build('calendar', 'v3', credentials=creds)
-    return service
+    return build('calendar', 'v3', credentials=creds)

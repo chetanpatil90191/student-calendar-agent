@@ -1,0 +1,7 @@
+Academic Schedule
+=================
+
+Ai Lecture - 2026-02-08T05:30:00Z
+Ai Class - 2026-02-10T04:30:00Z
+Ai Lecture - 2026-03-12T04:30:00Z
+Assignment (High): AI Project Report - 2026-03-20T18:29:00Z
